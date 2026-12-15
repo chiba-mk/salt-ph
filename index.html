@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>塩の水溶液の性質 マスタードリル（化学基礎）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --acid-color: #e11d48;
+      --base-color: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      margin: 8px 0 32px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge.progress {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge.retry {
+      background: var(--warn-bg);
+      color: var(--warn);
+      display: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .salt-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .salt-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .salt-formula {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .salt-name {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .retry-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--warn);
+      background: var(--warn-bg);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .step-box {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
+      background: #fff;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-box.active {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+
+    .step-box.completed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .step-box.hidden {
+      display: none;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-box.completed .step-num {
+      background: var(--success);
+    }
+
+    .step-status {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step-box.completed .step-status {
+      color: var(--success);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .salt-formula {
+        font-size: 2rem;
+      }
+    }
+
+    .sub-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .sub-panel-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sub-panel-title.acid {
+      color: var(--acid-color);
+    }
+
+    .sub-panel-title.base {
+      color: var(--base-color);
+    }
+
+    .selected-preview {
+      font-size: 0.85rem;
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    button.choice-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 10px;
+      padding: 12px 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    button.choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    button.choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    button.choice-btn.correct-highlight {
+      border-color: var(--success);
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    button.choice-btn.wrong-highlight {
+      border-color: var(--error);
+      background: var(--error);
+      color: #ffffff;
+    }
+
+    button.choice-btn:disabled {
+      cursor: default;
+    }
+
+    .sub-caption {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 3px;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .feedback.ng {
+      background: var(--error-bg);
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #334155;
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .next-area {
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .next-area.show {
+      display: block;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Result Screen */
+    .result-screen {
+      display: none;
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .result-screen.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .result-summary {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 20px;
+      min-width: 140px;
+    }
+
+    .stat-card .num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-card .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 22px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+    }
+
+    .review-list h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .review-item.had-mistake {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    sub {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧪 塩の水溶液の性質 ドリル</h1>
+      <div class="stats-bar">
+        <span class="badge progress" id="progress-badge">クリア: 0 / 20</span>
+        <span class="badge retry" id="retry-badge">復習待ちあり</span>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+      <!-- 提示される塩 -->
+      <div class="salt-card">
+        <div class="salt-label">次の塩の水溶液について答えよう</div>
+        <div class="salt-formula" id="salt-formula">NaCl</div>
+        <div class="salt-name" id="salt-name">塩化ナトリウム</div>
+        <div id="retry-indicator"></div>
+      </div>
+
+      <!-- STEP 1: もとの酸と塩基（塩の化学式からイメージできる選択肢を表示） -->
+      <div class="step-box active" id="step1-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">1</span>
+            もとの「酸」と「塩基」の化学式を選ぼう
+          </div>
+          <div class="step-status" id="step1-status">両方選ぶと自動判定</div>
+        </div>
+
+        <div class="two-col">
+          <div class="sub-panel">
+            <div class="sub-panel-title acid">
+              <span>もとの酸の候補</span>
+              <span class="selected-preview" id="selected-acid-preview">未選択</span>
+            </div>
+            <div class="btn-grid-2" id="acid-buttons"></div>
+          </div>
+
+          <div class="sub-panel">
+            <div class="sub-panel-title base">
+              <span>もとの塩基の候補</span>
+              <span class="selected-preview" id="selected-base-preview">未選択</span>
+            </div>
+            <div class="btn-grid-2" id="base-buttons"></div>
+          </div>
+        </div>
+
+        <div class="feedback" id="step1-feedback"></div>
+      </div>
+
+      <!-- STEP 2: 酸と塩基の強弱（Step 1正解後に表示） -->
+      <div class="step-box hidden" id="step2-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">2</span>
+            それぞれの「強弱」を選ぼう
+          </div>
+          <div class="step-status" id="step2-status">両方選ぶと自動判定</div>
+        </div>
+
+        <div class="two-col">
+          <div class="sub-panel">
+            <div class="sub-panel-title acid">
+              <span>酸の強弱：<span id="step2-acid-label">-</span></span>
+            </div>
+            <div class="btn-grid-2" id="acid-strength-buttons">
+              <button type="button" class="choice-btn" data-val="strong">強酸</button>
+              <button type="button" class="choice-btn" data-val="weak">弱酸</button>
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <div class="sub-panel-title base">
+              <span>塩基の強弱：<span id="step2-base-label">-</span></span>
+            </div>
+            <div class="btn-grid-2" id="base-strength-buttons">
+              <button type="button" class="choice-btn" data-val="strong">強塩基</button>
+              <button type="button" class="choice-btn" data-val="weak">弱塩基</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="step2-feedback"></div>
+      </div>
+
+      <!-- STEP 3: 水溶液の性質（Step 2正解後に表示） -->
+      <div class="step-box hidden" id="step3-box">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-num">3</span>
+            この塩の水溶液の性質を選ぼう
+          </div>
+          <div class="step-status" id="step3-status">選ぶと自動判定</div>
+        </div>
+
+        <div class="btn-grid-3" id="nature-buttons">
+          <button type="button" class="choice-btn" data-val="acidic">酸性<span class="sub-caption">pH &lt; 7</span></button>
+          <button type="button" class="choice-btn" data-val="neutral">中性<span class="sub-caption">pH ≒ 7</span></button>
+          <button type="button" class="choice-btn" data-val="basic">塩基性<span class="sub-caption">pH &gt; 7</span></button>
+        </div>
+
+        <div class="feedback" id="step3-feedback"></div>
+        <div class="explanation-box" id="explanation-box"></div>
+      </div>
+
+      <!-- 次の問題へ（手動遷移） -->
+      <div class="next-area" id="next-area">
+        <button type="button" class="primary-btn" id="next-btn">次の問題へ ➔</button>
+      </div>
+    </div>
+
+    <!-- 完了画面 -->
+    <div class="result-screen" id="result-screen">
+      <div class="result-title">🎉 全20問 クリアおめでとう！</div>
+      <p style="color: var(--muted); font-weight: 600;">すべての塩の「もとの酸・塩基」「強弱」「水溶液の性質」をマスターしました。</p>
+
+      <div class="result-summary">
+        <div class="stat-card">
+          <div class="num" id="res-first-try">0 / 20</div>
+          <div class="lbl">一発正解数</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="res-total-attempts">20回</div>
+          <div class="lbl">総解答回数</div>
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" id="restart-btn">最初からもう一度挑戦する</button>
+
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // 正解データのマスター（指定の酸9種・塩基9種）
+    const ACIDS = {
+      HCl: { id: "HCl", formula: "HCl", name: "塩化水素", strength: "strong" },
+      HNO3: { id: "HNO3", formula: "HNO<sub>3</sub>", name: "硝酸", strength: "strong" },
+      H2SO4: { id: "H2SO4", formula: "H<sub>2</sub>SO<sub>4</sub>", name: "硫酸", strength: "strong" },
+      HF: { id: "HF", formula: "HF", name: "フッ化水素", strength: "weak" },
+      CH3COOH: { id: "CH3COOH", formula: "CH<sub>3</sub>COOH", name: "酢酸", strength: "weak" },
+      H2S: { id: "H2S", formula: "H<sub>2</sub>S", name: "硫化水素", strength: "weak" },
+      H2CO3: { id: "H2CO3", formula: "H<sub>2</sub>CO<sub>3</sub>", name: "炭酸", strength: "weak" },
+      H2C2O4: { id: "H2C2O4", formula: "H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>", name: "シュウ酸", strength: "weak" },
+      H3PO4: { id: "H3PO4", formula: "H<sub>3</sub>PO<sub>4</sub>", name: "リン酸", strength: "weak" }
+    };
+
+    const BASES = {
+      NaOH: { id: "NaOH", formula: "NaOH", name: "水酸化ナトリウム", strength: "strong" },
+      KOH: { id: "KOH", formula: "KOH", name: "水酸化カリウム", strength: "strong" },
+      "Ca(OH)2": { id: "Ca(OH)2", formula: "Ca(OH)<sub>2</sub>", name: "水酸化カルシウム", strength: "strong" },
+      "Ba(OH)2": { id: "Ba(OH)2", formula: "Ba(OH)<sub>2</sub>", name: "水酸化バリウム", strength: "strong" },
+      NH3: { id: "NH3", formula: "NH<sub>3</sub>", name: "アンモニア", strength: "weak" },
+      "Mg(OH)2": { id: "Mg(OH)2", formula: "Mg(OH)<sub>2</sub>", name: "水酸化マグネシウム", strength: "weak" },
+      "Cu(OH)2": { id: "Cu(OH)2", formula: "Cu(OH)<sub>2</sub>", name: "水酸化銅(II)", strength: "weak" },
+      "Fe(OH)2": { id: "Fe(OH)2", formula: "Fe(OH)<sub>2</sub>", name: "水酸化鉄(II)", strength: "weak" },
+      "Al(OH)3": { id: "Al(OH)3", formula: "Al(OH)<sub>3</sub>", name: "水酸化アルミニウム", strength: "weak" }
+    };
+
+    // 水に溶ける代表的な塩20個
+    // 選択肢は「塩の化学式からイメージできるもの（同じパーツ・価数違い・Hの数違い・類似物質など）」に絞って設定
+    const SALTS = [
+      // 強酸 × 強塩基 → 中性 (6個)
+      {
+        id: "NaCl",
+        formula: "NaCl",
+        name: "塩化ナトリウム",
+        acidId: "HCl",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "HCl", formula: "HCl" },
+          { id: "H2Cl", formula: "H<sub>2</sub>Cl" },
+          { id: "HClO", formula: "HClO" },
+          { id: "HClO3", formula: "HClO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" },
+          { id: "NaO", formula: "NaO" }
+        ],
+        nature: "neutral",
+        note: "強酸（HCl）と強塩基（NaOH）からできる正塩なので、水溶液は中性を示します。"
+      },
+      {
+        id: "KCl",
+        formula: "KCl",
+        name: "塩化カリウム",
+        acidId: "HCl",
+        baseId: "KOH",
+        acidChoices: [
+          { id: "HCl", formula: "HCl" },
+          { id: "H2Cl", formula: "H<sub>2</sub>Cl" },
+          { id: "HClO", formula: "HClO" },
+          { id: "HClO3", formula: "HClO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "KOH", formula: "KOH" },
+          { id: "K(OH)2", formula: "K(OH)<sub>2</sub>" },
+          { id: "K2OH", formula: "K<sub>2</sub>OH" },
+          { id: "KO", formula: "KO" }
+        ],
+        nature: "neutral",
+        note: "強酸（HCl）と強塩基（KOH）からできる塩なので、水溶液は中性を示します。"
+      },
+      {
+        id: "NaNO3",
+        formula: "NaNO<sub>3</sub>",
+        name: "硝酸ナトリウム",
+        acidId: "HNO3",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "HNO3", formula: "HNO<sub>3</sub>" },
+          { id: "HNO2", formula: "HNO<sub>2</sub>" },
+          { id: "H2NO3", formula: "H<sub>2</sub>NO<sub>3</sub>" },
+          { id: "H3NO3", formula: "H<sub>3</sub>NO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" },
+          { id: "NaO", formula: "NaO" }
+        ],
+        nature: "neutral",
+        note: "強酸（HNO3）と強塩基（NaOH）からできる塩なので、水溶液は中性を示します。"
+      },
+      {
+        id: "KNO3",
+        formula: "KNO<sub>3</sub>",
+        name: "硝酸カリウム",
+        acidId: "HNO3",
+        baseId: "KOH",
+        acidChoices: [
+          { id: "HNO3", formula: "HNO<sub>3</sub>" },
+          { id: "HNO2", formula: "HNO<sub>2</sub>" },
+          { id: "H2NO3", formula: "H<sub>2</sub>NO<sub>3</sub>" },
+          { id: "H3NO3", formula: "H<sub>3</sub>NO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "KOH", formula: "KOH" },
+          { id: "K(OH)2", formula: "K(OH)<sub>2</sub>" },
+          { id: "K2OH", formula: "K<sub>2</sub>OH" },
+          { id: "KO", formula: "KO" }
+        ],
+        nature: "neutral",
+        note: "強酸（HNO3）と強塩基（KOH）からできる塩なので、水溶液は中性を示します。"
+      },
+      {
+        id: "Na2SO4",
+        formula: "Na<sub>2</sub>SO<sub>4</sub>",
+        name: "硫酸ナトリウム",
+        acidId: "H2SO4",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "H2SO4", formula: "H<sub>2</sub>SO<sub>4</sub>" },
+          { id: "HSO4", formula: "HSO<sub>4</sub>" },
+          { id: "H2SO3", formula: "H<sub>2</sub>SO<sub>3</sub>" },
+          { id: "H2S", formula: "H<sub>2</sub>S" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na2(OH)2", formula: "Na<sub>2</sub>(OH)<sub>2</sub>" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" }
+        ],
+        nature: "neutral",
+        note: "強酸（H2SO4）と強塩基（NaOH）からできる正塩なので、水溶液は中性を示します。"
+      },
+      {
+        id: "CaCl2",
+        formula: "CaCl<sub>2</sub>",
+        name: "塩化カルシウム",
+        acidId: "HCl",
+        baseId: "Ca(OH)2",
+        acidChoices: [
+          { id: "HCl", formula: "HCl" },
+          { id: "H2Cl2", formula: "H<sub>2</sub>Cl<sub>2</sub>" },
+          { id: "H2Cl", formula: "H<sub>2</sub>Cl" },
+          { id: "HClO", formula: "HClO" }
+        ],
+        baseChoices: [
+          { id: "Ca(OH)2", formula: "Ca(OH)<sub>2</sub>" },
+          { id: "CaOH", formula: "CaOH" },
+          { id: "Ca2OH", formula: "Ca<sub>2</sub>OH" },
+          { id: "CaO", formula: "CaO" }
+        ],
+        nature: "neutral",
+        note: "強酸（HCl）と強塩基（Ca(OH)2）からできる塩なので、水溶液は中性を示します。"
+      },
+
+      // 強酸 × 弱塩基 → 酸性 (7個)
+      {
+        id: "NH4Cl",
+        formula: "NH<sub>4</sub>Cl",
+        name: "塩化アンモニウム",
+        acidId: "HCl",
+        baseId: "NH3",
+        acidChoices: [
+          { id: "HCl", formula: "HCl" },
+          { id: "H2Cl", formula: "H<sub>2</sub>Cl" },
+          { id: "HClO", formula: "HClO" },
+          { id: "HClO3", formula: "HClO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NH3", formula: "NH<sub>3</sub>" },
+          { id: "NH4", formula: "NH<sub>4</sub>" },
+          { id: "NH4OH", formula: "NH<sub>4</sub>OH" },
+          { id: "NH2", formula: "NH<sub>2</sub>" }
+        ],
+        nature: "acidic",
+        note: "強酸（HCl）と弱塩基（NH3）からできる塩。NH4+ が水とわずかに反応して H3O+（H+）を生じるため酸性を示します。"
+      },
+      {
+        id: "(NH4)2SO4",
+        formula: "(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>",
+        name: "硫酸アンモニウム",
+        acidId: "H2SO4",
+        baseId: "NH3",
+        acidChoices: [
+          { id: "H2SO4", formula: "H<sub>2</sub>SO<sub>4</sub>" },
+          { id: "HSO4", formula: "HSO<sub>4</sub>" },
+          { id: "H2SO3", formula: "H<sub>2</sub>SO<sub>3</sub>" },
+          { id: "H2S", formula: "H<sub>2</sub>S" }
+        ],
+        baseChoices: [
+          { id: "NH3", formula: "NH<sub>3</sub>" },
+          { id: "NH4", formula: "NH<sub>4</sub>" },
+          { id: "(NH4)2OH", formula: "(NH<sub>4</sub>)<sub>2</sub>OH" },
+          { id: "NH4OH", formula: "NH<sub>4</sub>OH" }
+        ],
+        nature: "acidic",
+        note: "強酸（H2SO4）と弱塩基（NH3）からできる塩なので、水溶液は酸性を示します。"
+      },
+      {
+        id: "NH4NO3",
+        formula: "NH<sub>4</sub>NO<sub>3</sub>",
+        name: "硝酸アンモニウム",
+        acidId: "HNO3",
+        baseId: "NH3",
+        acidChoices: [
+          { id: "HNO3", formula: "HNO<sub>3</sub>" },
+          { id: "HNO2", formula: "HNO<sub>2</sub>" },
+          { id: "H2NO3", formula: "H<sub>2</sub>NO<sub>3</sub>" },
+          { id: "H3NO3", formula: "H<sub>3</sub>NO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NH3", formula: "NH<sub>3</sub>" },
+          { id: "NH4", formula: "NH<sub>4</sub>" },
+          { id: "NH4OH", formula: "NH<sub>4</sub>OH" },
+          { id: "NH2", formula: "NH<sub>2</sub>" }
+        ],
+        nature: "acidic",
+        note: "強酸（HNO3）と弱塩基（NH3）からできる塩なので、水溶液は酸性を示します。"
+      },
+      {
+        id: "CuCl2",
+        formula: "CuCl<sub>2</sub>",
+        name: "塩化銅(II)",
+        acidId: "HCl",
+        baseId: "Cu(OH)2",
+        acidChoices: [
+          { id: "HCl", formula: "HCl" },
+          { id: "H2Cl2", formula: "H<sub>2</sub>Cl<sub>2</sub>" },
+          { id: "H2Cl", formula: "H<sub>2</sub>Cl" },
+          { id: "HClO", formula: "HClO" }
+        ],
+        baseChoices: [
+          { id: "Cu(OH)2", formula: "Cu(OH)<sub>2</sub>" },
+          { id: "CuOH", formula: "CuOH" },
+          { id: "Cu2OH", formula: "Cu<sub>2</sub>OH" },
+          { id: "CuO", formula: "CuO" }
+        ],
+        nature: "acidic",
+        note: "強酸（HCl）と弱塩基（Cu(OH)2）からできる塩なので、水溶液は酸性を示します。"
+      },
+      {
+        id: "CuSO4",
+        formula: "CuSO<sub>4</sub>",
+        name: "硫酸銅(II)",
+        acidId: "H2SO4",
+        baseId: "Cu(OH)2",
+        acidChoices: [
+          { id: "H2SO4", formula: "H<sub>2</sub>SO<sub>4</sub>" },
+          { id: "HSO4", formula: "HSO<sub>4</sub>" },
+          { id: "H2SO3", formula: "H<sub>2</sub>SO<sub>3</sub>" },
+          { id: "H2S", formula: "H<sub>2</sub>S" }
+        ],
+        baseChoices: [
+          { id: "Cu(OH)2", formula: "Cu(OH)<sub>2</sub>" },
+          { id: "CuOH", formula: "CuOH" },
+          { id: "Cu(OH)3", formula: "Cu(OH)<sub>3</sub>" },
+          { id: "CuO", formula: "CuO" }
+        ],
+        nature: "acidic",
+        note: "強酸（H2SO4）と弱塩基（Cu(OH)2）からできる塩なので、水溶液は酸性を示します。"
+      },
+      {
+        id: "FeSO4",
+        formula: "FeSO<sub>4</sub>",
+        name: "硫酸鉄(II)",
+        acidId: "H2SO4",
+        baseId: "Fe(OH)2",
+        acidChoices: [
+          { id: "H2SO4", formula: "H<sub>2</sub>SO<sub>4</sub>" },
+          { id: "HSO4", formula: "HSO<sub>4</sub>" },
+          { id: "H2SO3", formula: "H<sub>2</sub>SO<sub>3</sub>" },
+          { id: "H2S", formula: "H<sub>2</sub>S" }
+        ],
+        baseChoices: [
+          { id: "Fe(OH)2", formula: "Fe(OH)<sub>2</sub>" },
+          { id: "Fe(OH)3", formula: "Fe(OH)<sub>3</sub>" },
+          { id: "FeOH", formula: "FeOH" },
+          { id: "FeO", formula: "FeO" }
+        ],
+        nature: "acidic",
+        note: "強酸（H2SO4）と弱塩基（Fe(OH)2）からできる塩なので、水溶液は酸性を示します。"
+      },
+      {
+        id: "AlCl3",
+        formula: "AlCl<sub>3</sub>",
+        name: "塩化アルミニウム",
+        acidId: "HCl",
+        baseId: "Al(OH)3",
+        acidChoices: [
+          { id: "HCl", formula: "HCl" },
+          { id: "H3Cl3", formula: "H<sub>3</sub>Cl<sub>3</sub>" },
+          { id: "H3Cl", formula: "H<sub>3</sub>Cl" },
+          { id: "HClO3", formula: "HClO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "Al(OH)3", formula: "Al(OH)<sub>3</sub>" },
+          { id: "Al(OH)2", formula: "Al(OH)<sub>2</sub>" },
+          { id: "AlOH", formula: "AlOH" },
+          { id: "Al2O3", formula: "Al<sub>2</sub>O<sub>3</sub>" }
+        ],
+        nature: "acidic",
+        note: "強酸（HCl）と弱塩基（Al(OH)3）からできる塩なので、水溶液は酸性を示します。"
+      },
+
+      // 弱酸 × 強塩基 → 塩基性 (7個)
+      {
+        id: "CH3COONa",
+        formula: "CH<sub>3</sub>COONa",
+        name: "酢酸ナトリウム",
+        acidId: "CH3COOH",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "CH3COOH", formula: "CH<sub>3</sub>COOH" },
+          { id: "CH3COO", formula: "CH<sub>3</sub>COO" },
+          { id: "HCOOH", formula: "HCOOH" },
+          { id: "CH3COH", formula: "CH<sub>3</sub>COH" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" },
+          { id: "NaO", formula: "NaO" }
+        ],
+        nature: "basic",
+        note: "弱酸（CH3COOH）と強塩基（NaOH）からできる塩。CH3COO- が加水分解して OH- を生じるため塩基性を示します。"
+      },
+      {
+        id: "CH3COOK",
+        formula: "CH<sub>3</sub>COOK",
+        name: "酢酸カリウム",
+        acidId: "CH3COOH",
+        baseId: "KOH",
+        acidChoices: [
+          { id: "CH3COOH", formula: "CH<sub>3</sub>COOH" },
+          { id: "CH3COO", formula: "CH<sub>3</sub>COO" },
+          { id: "HCOOH", formula: "HCOOH" },
+          { id: "CH3COH", formula: "CH<sub>3</sub>COH" }
+        ],
+        baseChoices: [
+          { id: "KOH", formula: "KOH" },
+          { id: "K(OH)2", formula: "K(OH)<sub>2</sub>" },
+          { id: "K2OH", formula: "K<sub>2</sub>OH" },
+          { id: "KO", formula: "KO" }
+        ],
+        nature: "basic",
+        note: "弱酸（CH3COOH）と強塩基（KOH）からできる塩なので、水溶液は塩基性を示します。"
+      },
+      {
+        id: "Na2CO3",
+        formula: "Na<sub>2</sub>CO<sub>3</sub>",
+        name: "炭酸ナトリウム",
+        acidId: "H2CO3",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "H2CO3", formula: "H<sub>2</sub>CO<sub>3</sub>" },
+          { id: "HCO3", formula: "HCO<sub>3</sub>" },
+          { id: "H2CO2", formula: "H<sub>2</sub>CO<sub>2</sub>" },
+          { id: "H3CO3", formula: "H<sub>3</sub>CO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na2(OH)2", formula: "Na<sub>2</sub>(OH)<sub>2</sub>" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" }
+        ],
+        nature: "basic",
+        note: "弱酸（H2CO3）と強塩基（NaOH）からできる正塩。CO3^2- が加水分解して OH- を生じるため塩基性を示します。"
+      },
+      {
+        id: "NaHCO3",
+        formula: "NaHCO<sub>3</sub>",
+        name: "炭酸水素ナトリウム",
+        acidId: "H2CO3",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "H2CO3", formula: "H<sub>2</sub>CO<sub>3</sub>" },
+          { id: "HCO3", formula: "HCO<sub>3</sub>" },
+          { id: "H2CO2", formula: "H<sub>2</sub>CO<sub>2</sub>" },
+          { id: "H3CO3", formula: "H<sub>3</sub>CO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" },
+          { id: "NaO", formula: "NaO" }
+        ],
+        nature: "basic",
+        note: "化学式に H を含む酸性塩ですが、弱酸（H2CO3）と強塩基（NaOH）由来の塩であり、水溶液は弱塩基性を示します。"
+      },
+      {
+        id: "NaF",
+        formula: "NaF",
+        name: "フッ化ナトリウム",
+        acidId: "HF",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "HF", formula: "HF" },
+          { id: "H2F", formula: "H<sub>2</sub>F" },
+          { id: "HFO", formula: "HFO" },
+          { id: "HFO3", formula: "HFO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" },
+          { id: "NaO", formula: "NaO" }
+        ],
+        nature: "basic",
+        note: "弱酸（HF）と強塩基（NaOH）からできる塩なので、F- が加水分解して水溶液は塩基性を示します。"
+      },
+      {
+        id: "Na2S",
+        formula: "Na<sub>2</sub>S",
+        name: "硫化ナトリウム",
+        acidId: "H2S",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "H2S", formula: "H<sub>2</sub>S" },
+          { id: "HS", formula: "HS" },
+          { id: "H2SO4", formula: "H<sub>2</sub>SO<sub>4</sub>" },
+          { id: "H2SO3", formula: "H<sub>2</sub>SO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na2(OH)2", formula: "Na<sub>2</sub>(OH)<sub>2</sub>" },
+          { id: "Na(OH)2", formula: "Na(OH)<sub>2</sub>" },
+          { id: "Na2OH", formula: "Na<sub>2</sub>OH" }
+        ],
+        nature: "basic",
+        note: "弱酸（H2S）と強塩基（NaOH）からできる塩なので、S^2- が加水分解して水溶液は強い塩基性を示します。"
+      },
+      {
+        id: "Na3PO4",
+        formula: "Na<sub>3</sub>PO<sub>4</sub>",
+        name: "リン酸ナトリウム",
+        acidId: "H3PO4",
+        baseId: "NaOH",
+        acidChoices: [
+          { id: "H3PO4", formula: "H<sub>3</sub>PO<sub>4</sub>" },
+          { id: "H2PO4", formula: "H<sub>2</sub>PO<sub>4</sub>" },
+          { id: "HPO4", formula: "HPO<sub>4</sub>" },
+          { id: "H3PO3", formula: "H<sub>3</sub>PO<sub>3</sub>" }
+        ],
+        baseChoices: [
+          { id: "NaOH", formula: "NaOH" },
+          { id: "Na3(OH)3", formula: "Na<sub>3</sub>(OH)<sub>3</sub>" },
+          { id: "Na(OH)3", formula: "Na(OH)<sub>3</sub>" },
+          { id: "Na3OH", formula: "Na<sub>3</sub>OH" }
+        ],
+        nature: "basic",
+        note: "弱酸（H3PO4）と強塩基（NaOH）からできる正塩なので、水溶液は塩基性を示します。"
+      }
+    ];
+
+    // ゲーム状態
+    let queue = [];
+    let currentSalt = null;
+    let completedCount = 0;
+    let totalAttempts = 0;
+    let madeMistakeInCurrent = false;
+    let mistakeHistory = {};
+    let seenBefore = {};
+
+    // 各ステップの選択状態
+    let selectedAcid = null;
+    let selectedBase = null;
+    let step1Solved = false;
+
+    let selectedAcidStrength = null;
+    let selectedBaseStrength = null;
+    let step2Solved = false;
+
+    let step3Solved = false;
+
+    // 配列シャッフル（Fisher-Yates）
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // 静的イベントバインド
+    function bindStaticEvents() {
+      document.querySelectorAll("#acid-strength-buttons .choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleSelectAcidStrength(btn.dataset.val));
+      });
+      document.querySelectorAll("#base-strength-buttons .choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleSelectBaseStrength(btn.dataset.val));
+      });
+      document.querySelectorAll("#nature-buttons .choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleSelectNature(btn.dataset.val));
+      });
+      document.getElementById("next-btn").addEventListener("click", handleNextQuestion);
+      document.getElementById("restart-btn").addEventListener("click", initGame);
+    }
+
+    // 問題ごとに「塩の化学式からイメージできる選択肢」を生成
+    function renderStep1Choices(salt) {
+      const acidContainer = document.getElementById("acid-buttons");
+      const baseContainer = document.getElementById("base-buttons");
+      acidContainer.innerHTML = "";
+      baseContainer.innerHTML = "";
+
+      const shuffledAcids = shuffle(salt.acidChoices);
+      const shuffledBases = shuffle(salt.baseChoices);
+
+      shuffledAcids.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.id = item.id;
+        btn.innerHTML = item.formula;
+        btn.addEventListener("click", () => handleSelectAcid(item.id, item.formula));
+        acidContainer.appendChild(btn);
+      });
+
+      shuffledBases.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.id = item.id;
+        btn.innerHTML = item.formula;
+        btn.addEventListener("click", () => handleSelectBase(item.id, item.formula));
+        baseContainer.appendChild(btn);
+      });
+    }
+
+    function initGame() {
+      queue = shuffle(SALTS);
+      completedCount = 0;
+      totalAttempts = 0;
+      mistakeHistory = {};
+      seenBefore = {};
+      SALTS.forEach(s => {
+        mistakeHistory[s.id] = false;
+        seenBefore[s.id] = false;
+      });
+
+      document.getElementById("result-screen").classList.remove("show");
+      document.getElementById("quiz-area").style.display = "block";
+      updateHeader();
+      loadNextFromQueue();
+    }
+
+    function updateHeader() {
+      document.getElementById("progress-badge").textContent = `クリア: ${completedCount} / ${SALTS.length}`;
+      const pct = (completedCount / SALTS.length) * 100;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const retryBadge = document.getElementById("retry-badge");
+      const remainingRetries = queue.filter(s => seenBefore[s.id]).length;
+      if (remainingRetries > 0) {
+        retryBadge.style.display = "inline-block";
+        retryBadge.textContent = `復習問題: 残り${remainingRetries}問`;
+      } else {
+        retryBadge.style.display = "none";
+      }
+    }
+
+    function loadNextFromQueue() {
+      if (queue.length === 0) {
+        showResult();
+        return;
+      }
+
+      currentSalt = queue.shift();
+      totalAttempts++;
+      madeMistakeInCurrent = false;
+
+      // 塩の表示更新
+      document.getElementById("salt-formula").innerHTML = currentSalt.formula;
+      document.getElementById("salt-name").textContent = currentSalt.name;
+
+      const retryInd = document.getElementById("retry-indicator");
+      if (seenBefore[currentSalt.id]) {
+        retryInd.innerHTML = `<span class="retry-tag">🔁 復習出題（前回ミスした問題）</span>`;
+      } else {
+        retryInd.innerHTML = "";
+      }
+      seenBefore[currentSalt.id] = true;
+
+      // Step 1 初期化・表示
+      selectedAcid = null;
+      selectedBase = null;
+      step1Solved = false;
+      document.getElementById("selected-acid-preview").textContent = "未選択";
+      document.getElementById("selected-base-preview").textContent = "未選択";
+      document.getElementById("step1-status").textContent = "両方選ぶと自動判定";
+      setStepBoxState("step1-box", "active");
+      hideFeedback("step1-feedback");
+      renderStep1Choices(currentSalt);
+
+      // Step 2 初期化・非表示
+      selectedAcidStrength = null;
+      selectedBaseStrength = null;
+      step2Solved = false;
+      document.getElementById("step2-acid-label").textContent = "-";
+      document.getElementById("step2-base-label").textContent = "-";
+      document.getElementById("step2-status").textContent = "両方選ぶと自動判定";
+      setStepBoxState("step2-box", "hidden");
+      hideFeedback("step2-feedback");
+      document.querySelectorAll("#acid-strength-buttons .choice-btn, #base-strength-buttons .choice-btn").forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove("selected", "correct-highlight", "wrong-highlight");
+      });
+
+      // Step 3 初期化・非表示
+      step3Solved = false;
+      document.getElementById("step3-status").textContent = "選ぶと自動判定";
+      setStepBoxState("step3-box", "hidden");
+      hideFeedback("step3-feedback");
+      document.getElementById("explanation-box").classList.remove("show");
+      document.querySelectorAll("#nature-buttons .choice-btn").forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove("selected", "correct-highlight", "wrong-highlight");
+      });
+
+      // 次へボタン非表示
+      document.getElementById("next-area").classList.remove("show");
+      updateHeader();
+    }
+
+    function setStepBoxState(id, state) {
+      const box = document.getElementById(id);
+      box.classList.remove("active", "completed", "hidden");
+      box.classList.add(state);
+    }
+
+    function showFeedback(id, isOk, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = `feedback show ${isOk ? "ok" : "ng"}`;
+    }
+
+    function hideFeedback(id) {
+      const el = document.getElementById(id);
+      el.className = "feedback";
+      el.textContent = "";
+    }
+
+    function recordMistake() {
+      madeMistakeInCurrent = true;
+      mistakeHistory[currentSalt.id] = true;
+    }
+
+    // --- STEP 1: もとの酸・塩基の選択と自動判定 ---
+    function handleSelectAcid(acidId, formulaHtml) {
+      if (step1Solved) return;
+      selectedAcid = acidId;
+      document.getElementById("selected-acid-preview").innerHTML = formulaHtml;
+
+      document.querySelectorAll("#acid-buttons .choice-btn").forEach(btn => {
+        btn.classList.remove("selected", "wrong-highlight");
+        if (btn.dataset.id === acidId) btn.classList.add("selected");
+      });
+
+      hideFeedback("step1-feedback");
+      checkStep1();
+    }
+
+    function handleSelectBase(baseId, formulaHtml) {
+      if (step1Solved) return;
+      selectedBase = baseId;
+      document.getElementById("selected-base-preview").innerHTML = formulaHtml;
+
+      document.querySelectorAll("#base-buttons .choice-btn").forEach(btn => {
+        btn.classList.remove("selected", "wrong-highlight");
+        if (btn.dataset.id === baseId) btn.classList.add("selected");
+      });
+
+      hideFeedback("step1-feedback");
+      checkStep1();
+    }
+
+    function checkStep1() {
+      if (!selectedAcid || !selectedBase) return;
+
+      const isAcidOk = selectedAcid === currentSalt.acidId;
+      const isBaseOk = selectedBase === currentSalt.baseId;
+
+      if (isAcidOk && isBaseOk) {
+        step1Solved = true;
+        setStepBoxState("step1-box", "completed");
+        document.getElementById("step1-status").textContent = "✅ 正解！";
+
+        document.querySelectorAll("#acid-buttons .choice-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.id === selectedAcid) {
+            btn.classList.remove("selected");
+            btn.classList.add("correct-highlight");
+          }
+        });
+        document.querySelectorAll("#base-buttons .choice-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.id === selectedBase) {
+            btn.classList.remove("selected");
+            btn.classList.add("correct-highlight");
+          }
+        });
+
+        const correctAcid = ACIDS[currentSalt.acidId];
+        const correctBase = BASES[currentSalt.baseId];
+        showFeedback("step1-feedback", true, `正解！もとの酸は「${correctAcid.name}」、もとの塩基は「${correctBase.name}」です。`);
+
+        // Step 2 を表示
+        document.getElementById("step2-acid-label").innerHTML = `${correctAcid.formula}（${correctAcid.name}）`;
+        document.getElementById("step2-base-label").innerHTML = `${correctBase.formula}（${correctBase.name}）`;
+        setStepBoxState("step2-box", "active");
+        document.getElementById("step2-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        recordMistake();
+        let msg = "不正解：";
+        if (!isAcidOk && !isBaseOk) {
+          msg += "酸と塩基の両方が違います。正しい化学式を選び直そう！";
+        } else if (!isAcidOk) {
+          msg += "もとの「酸」の化学式が違います（塩基は合っています）。選び直そう！";
+        } else {
+          msg += "もとの「塩基」の化学式が違います（酸は合っています）。選び直そう！";
+        }
+        showFeedback("step1-feedback", false, msg);
+
+        if (!isAcidOk) {
+          document.querySelectorAll("#acid-buttons .choice-btn").forEach(btn => {
+            if (btn.dataset.id === selectedAcid) {
+              btn.classList.remove("selected");
+              btn.classList.add("wrong-highlight");
+            }
+          });
+          selectedAcid = null;
+          document.getElementById("selected-acid-preview").textContent = "選び直し";
+        }
+        if (!isBaseOk) {
+          document.querySelectorAll("#base-buttons .choice-btn").forEach(btn => {
+            if (btn.dataset.id === selectedBase) {
+              btn.classList.remove("selected");
+              btn.classList.add("wrong-highlight");
+            }
+          });
+          selectedBase = null;
+          document.getElementById("selected-base-preview").textContent = "選び直し";
+        }
+      }
+    }
+
+    // --- STEP 2: 酸・塩基の強弱の選択と自動判定 ---
+    function handleSelectAcidStrength(val) {
+      if (!step1Solved || step2Solved) return;
+      selectedAcidStrength = val;
+      document.querySelectorAll("#acid-strength-buttons .choice-btn").forEach(btn => {
+        btn.classList.remove("selected", "wrong-highlight");
+        if (btn.dataset.val === val) btn.classList.add("selected");
+      });
+      hideFeedback("step2-feedback");
+      checkStep2();
+    }
+
+    function handleSelectBaseStrength(val) {
+      if (!step1Solved || step2Solved) return;
+      selectedBaseStrength = val;
+      document.querySelectorAll("#base-strength-buttons .choice-btn").forEach(btn => {
+        btn.classList.remove("selected", "wrong-highlight");
+        if (btn.dataset.val === val) btn.classList.add("selected");
+      });
+      hideFeedback("step2-feedback");
+      checkStep2();
+    }
+
+    function checkStep2() {
+      if (!selectedAcidStrength || !selectedBaseStrength) return;
+
+      const correctAcid = ACIDS[currentSalt.acidId];
+      const correctBase = BASES[currentSalt.baseId];
+      const isAcidStrOk = selectedAcidStrength === correctAcid.strength;
+      const isBaseStrOk = selectedBaseStrength === correctBase.strength;
+
+      if (isAcidStrOk && isBaseStrOk) {
+        step2Solved = true;
+        setStepBoxState("step2-box", "completed");
+        document.getElementById("step2-status").textContent = "✅ 正解！";
+
+        document.querySelectorAll("#acid-strength-buttons .choice-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.val === selectedAcidStrength) {
+            btn.classList.remove("selected");
+            btn.classList.add("correct-highlight");
+          }
+        });
+        document.querySelectorAll("#base-strength-buttons .choice-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.val === selectedBaseStrength) {
+            btn.classList.remove("selected");
+            btn.classList.add("correct-highlight");
+          }
+        });
+
+        const acidStrText = correctAcid.strength === "strong" ? "強酸" : "弱酸";
+        const baseStrText = correctBase.strength === "strong" ? "強塩基" : "弱塩基";
+        showFeedback("step2-feedback", true, `正解！「${acidStrText}」と「${baseStrText}」の組み合わせです。`);
+
+        // Step 3 を表示
+        setStepBoxState("step3-box", "active");
+        document.getElementById("step3-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        recordMistake();
+        let msg = "不正解：";
+        if (!isAcidStrOk && !isBaseStrOk) {
+          msg += "酸の強弱・塩基の強弱の両方が違います。選び直そう！";
+        } else if (!isAcidStrOk) {
+          msg += "「酸の強弱」が違います。酸の強弱を選び直そう！";
+        } else {
+          msg += "「塩基の強弱」が違います。塩基の強弱を選び直そう！";
+        }
+        showFeedback("step2-feedback", false, msg);
+
+        if (!isAcidStrOk) {
+          document.querySelectorAll("#acid-strength-buttons .choice-btn").forEach(btn => {
+            if (btn.dataset.val === selectedAcidStrength) {
+              btn.classList.remove("selected");
+              btn.classList.add("wrong-highlight");
+            }
+          });
+          selectedAcidStrength = null;
+        }
+        if (!isBaseStrOk) {
+          document.querySelectorAll("#base-strength-buttons .choice-btn").forEach(btn => {
+            if (btn.dataset.val === selectedBaseStrength) {
+              btn.classList.remove("selected");
+              btn.classList.add("wrong-highlight");
+            }
+          });
+          selectedBaseStrength = null;
+        }
+      }
+    }
+
+    // --- STEP 3: 水溶液の性質の選択と自動判定 ---
+    function handleSelectNature(val) {
+      if (!step2Solved || step3Solved) return;
+
+      const isNatureOk = val === currentSalt.nature;
+
+      if (isNatureOk) {
+        step3Solved = true;
+        setStepBoxState("step3-box", "completed");
+        document.getElementById("step3-status").textContent = "✅ 正解！";
+
+        document.querySelectorAll("#nature-buttons .choice-btn").forEach(btn => {
+          btn.disabled = true;
+          btn.classList.remove("wrong-highlight");
+          if (btn.dataset.val === val) {
+            btn.classList.add("correct-highlight");
+          }
+        });
+
+        const natureMap = { acidic: "酸性", neutral: "中性", basic: "塩基性" };
+        showFeedback("step3-feedback", true, `大正解！この塩の水溶液は「${natureMap[val]}」です。`);
+
+        const expBox = document.getElementById("explanation-box");
+        expBox.textContent = `【解説】${currentSalt.note}`;
+        expBox.classList.add("show");
+
+        // 途中1度でも誤答があった場合は未出題の問題に混ぜて後でランダムに出題
+        if (madeMistakeInCurrent) {
+          const insertIdx = Math.floor(Math.random() * (queue.length + 1));
+          queue.splice(insertIdx, 0, currentSalt);
+          document.getElementById("next-btn").textContent = "次の問題へ（この問題は後で再出題されます） ➔";
+        } else {
+          completedCount++;
+          document.getElementById("next-btn").textContent =
+            queue.length === 0 ? "結果を見る 🎉" : "次の問題へ ➔";
+        }
+
+        updateHeader();
+        const nextArea = document.getElementById("next-area");
+        nextArea.classList.add("show");
+        nextArea.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        recordMistake();
+        document.querySelectorAll("#nature-buttons .choice-btn").forEach(btn => {
+          if (btn.dataset.val === val) {
+            btn.classList.add("wrong-highlight");
+          }
+        });
+        showFeedback("step3-feedback", false, "不正解：強酸・弱酸と強塩基・弱塩基のどちらが強いかを思い出して、もう一度選ぼう！");
+      }
+    }
+
+    function handleNextQuestion() {
+      loadNextFromQueue();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showResult() {
+      document.getElementById("quiz-area").style.display = "none";
+      const resScreen = document.getElementById("result-screen");
+      resScreen.classList.add("show");
+
+      const firstTryCount = SALTS.filter(s => !mistakeHistory[s.id]).length;
+      document.getElementById("res-first-try").textContent = `${firstTryCount} / ${SALTS.length}`;
+      document.getElementById("res-total-attempts").textContent = `${totalAttempts}回`;
+
+      const reviewList = document.getElementById("review-list");
+      const natureMap = { acidic: "酸性", neutral: "中性", basic: "塩基性" };
+      let html = "<h3>出題された塩の一覧（20種）</h3>";
+      SALTS.forEach(s => {
+        const hadMistake = mistakeHistory[s.id];
+        html += `
+          <div class="review-item ${hadMistake ? "had-mistake" : ""}">
+            <div><strong>${s.formula}</strong>（${s.name}）</div>
+            <div>
+              <span style="font-weight:700; margin-right:8px;">${natureMap[s.nature]}</span>
+              <span style="font-size:0.8rem; color:${hadMistake ? "#d97706" : "#16a34a"}; font-weight:700;">
+                ${hadMistake ? "復習クリア" : "一発正解"}
+              </span>
+            </div>
+          </div>
+        `;
+      });
+      reviewList.innerHTML = html;
+    }
+
+    // 起動
+    bindStaticEvents();
+    initGame();
+  </script>
+</body>
+</html>
